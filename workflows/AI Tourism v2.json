@@ -1,5 +1,5 @@
 {
-  "name": "Vietjourney · AI Tourism v2 (29 nodes)",
+  "name": "Vietjourney · AI Tourism v2 (24 nodes)",
   "nodes": [
     {
       "name": "01 · Trip webhook",
@@ -22,7 +22,7 @@
       "name": "02 · Normalize request",
       "type": "n8n-nodes-base.code",
       "parameters": {
-        "jsCode": "const b = $json.body || {};\nconst text = (v, n=200) => String(v ?? '').trim().slice(0,n);\nreturn [{json:{request:{destination:text(typeof b.destination === 'object' ? b.destination?.name : b.destination,80),days:Number(b.days),people:Number(b.people),budget:Number(b.budget),transport:text(b.transport || 'Ô tô',40),interests:Array.isArray(b.interests)?b.interests.slice(0,8).map(v=>text(v,50)):[],email:text(b.email,254),sendEmail:b.sendEmail===true,startDate:text(b.startDate,10),pace:text(b.pace||'Cân bằng',30)},requestId:'trip-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)}}];"
+        "jsCode": "const b = $json.body || {};\nconst text = (v, n=200) => String(v ?? '').trim().slice(0,n);\nreturn [{json:{request:{destination:text(typeof b.destination === 'object' ? b.destination?.name : b.destination,80),days:Number(b.days),people:Number(b.people),budget:Number(b.budget),transport:text(b.transport || 'Ô tô',40),interests:Array.isArray(b.interests)?b.interests.slice(0,8).map(v=>text(v,50)):[],startDate:text(b.startDate,10),pace:text(b.pace||'Cân bằng',30)},legacyEmailAction:b.action==='email',requestId:'trip-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)}}];"
       },
       "position": [
         240,
@@ -35,7 +35,7 @@
       "name": "03 · Validate trip input",
       "type": "n8n-nodes-base.code",
       "parameters": {
-        "jsCode": "const r=$json.request, errors=[];\nif(r.destination.length<2) errors.push('Điểm đến cần ít nhất 2 ký tự.');\nif(!Number.isInteger(r.days)||r.days<1||r.days>14) errors.push('Số ngày từ 1 đến 14.');\nif(!Number.isInteger(r.people)||r.people<1||r.people>20) errors.push('Số người từ 1 đến 20.');\nif(!Number.isFinite(r.budget)||r.budget<500000||r.budget>1000000000) errors.push('Ngân sách từ 500.000 đến 1 tỷ đồng.');\nif(r.sendEmail&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(r.email)) errors.push('Cần email hợp lệ khi chọn gửi lịch trình.');\nif(r.startDate&&(!/^\\d{4}-\\d{2}-\\d{2}$/.test(r.startDate)||Number.isNaN(Date.parse(r.startDate))||new Date(r.startDate).toISOString().slice(0,10)!==r.startDate)) errors.push('Ngày khởi hành không hợp lệ.');\nreturn [{json:{...$json,valid:errors.length===0,error:errors.join(' '),code:'INVALID_INPUT'}}];"
+        "jsCode": "if($json.legacyEmailAction)return [{json:{valid:false,error:'Vietjourney gửi email qua backend.',code:'EMAIL_HANDLED_BY_BACKEND'}}];\nconst r=$json.request, errors=[];\nif(r.destination.length<2) errors.push('Điểm đến cần ít nhất 2 ký tự.');\nif(!Number.isInteger(r.days)||r.days<1||r.days>14) errors.push('Số ngày từ 1 đến 14.');\nif(!Number.isInteger(r.people)||r.people<1||r.people>20) errors.push('Số người từ 1 đến 20.');\nif(!Number.isFinite(r.budget)||r.budget<500000||r.budget>1000000000) errors.push('Ngân sách từ 500.000 đến 1 tỷ đồng.');\nif(r.startDate&&(!/^\\d{4}-\\d{2}-\\d{2}$/.test(r.startDate)||Number.isNaN(Date.parse(r.startDate))||new Date(r.startDate).toISOString().slice(0,10)!==r.startDate)) errors.push('Ngày khởi hành không hợp lệ.');\nreturn [{json:{...$json,valid:errors.length===0,error:errors.join(' '),code:'INVALID_INPUT'}}];"
       },
       "position": [
         480,
@@ -282,101 +282,10 @@
       "id": "6f6114a6-4e84-4543-b79c-d85dbb3e0f8f"
     },
     {
-      "name": "17 · Safe email template",
-      "type": "n8n-nodes-base.code",
-      "parameters": {
-        "jsCode": "const esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));const it=$json.itinerary;\nconst html='<div style=\"font-family:Arial;max-width:680px;margin:auto;color:#173f35\"><h1>Vietjourney</h1><h2>'+esc(it.title)+'</h2><p>'+esc(it.summary)+'</p>'+it.days.map(d=>'<h3>Ngày '+d.day+': '+esc(d.title)+'</h3><ul>'+d.activities.map(a=>'<li><b>'+esc(a.time)+' · '+esc(a.name)+'</b><p>'+esc(a.description)+' · '+a.cost.toLocaleString('vi-VN')+' đ</p></li>').join('')+'</ul>').join('')+'<p>Tổng ước tính: '+it.totalEstimatedCost.toLocaleString('vi-VN')+' đ cho cả nhóm.</p><p>'+esc($json.warnings.join(' '))+'</p></div>';\nreturn [{json:{...$json,html}}];"
-      },
-      "position": [
-        3120,
-        0
-      ],
-      "typeVersion": 2,
-      "id": "8fa3b5b7-7bc7-427a-aa29-97e07cd231e3"
-    },
-    {
-      "name": "18 · Email requested?",
-      "type": "n8n-nodes-base.if",
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "1f97fb0f-b047-4f52-b3bc-2eae8ad3e22a",
-              "leftValue": "={{ $json.request.sendEmail }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "position": [
-        3360,
-        0
-      ],
-      "typeVersion": 2.2,
-      "id": "fb453b1d-b95f-41b8-8563-7bae4852616e"
-    },
-    {
-      "name": "19 · Send itinerary Gmail",
-      "type": "n8n-nodes-base.gmail",
-      "parameters": {
-        "sendTo": "={{ $json.request.email }}",
-        "subject": "={{ \"Vietjourney · \" + $json.itinerary.title }}",
-        "message": "={{ $json.html }}",
-        "options": {}
-      },
-      "position": [
-        3600,
-        -140
-      ],
-      "typeVersion": 2.2,
-      "id": "f64c31f8-dc07-46bc-bb81-f4aec8943a37",
-      "onError": "continueRegularOutput",
-      "webhookId": "67466f2e-57b7-4aaf-b4fc-35ba07c2b49c"
-    },
-    {
-      "name": "20 · Email delivery status",
-      "type": "n8n-nodes-base.code",
-      "parameters": {
-        "jsCode": "const result=$json;return [{json:{...$('17 · Safe email template').first().json,emailSent:Boolean(result.id&&!result.error),emailStatus:result.id&&!result.error?'sent':'failed'}}];"
-      },
-      "position": [
-        3840,
-        -140
-      ],
-      "typeVersion": 2,
-      "id": "20a09252-8eb9-493e-9f80-97ae08926246"
-    },
-    {
-      "name": "21 · Email skipped",
-      "type": "n8n-nodes-base.code",
-      "parameters": {
-        "jsCode": "return [{json:{...$json,emailSent:false,emailStatus:'not_requested'}}];"
-      },
-      "position": [
-        3600,
-        140
-      ],
-      "typeVersion": 2,
-      "id": "2022975f-befd-4c34-b28b-8073f9706228"
-    },
-    {
       "name": "22 · Assemble API response",
       "type": "n8n-nodes-base.code",
       "parameters": {
-        "jsCode": "const j=$json;return [{json:{requestId:j.requestId,itinerary:j.itinerary,destination:j.request.destination,request:{days:j.request.days,people:j.request.people,budget:j.request.budget,transport:j.request.transport,startDate:j.request.startDate,interests:j.request.interests,pace:j.request.pace},budgetAudit:j.budgetAudit,packing:j.packing,narration:j.narration,warnings:[...j.warnings,...(j.emailStatus==='failed'?['Không gửi được email; bạn vẫn có thể tải lịch trình.']:[])],emailSent:j.emailSent,emailStatus:j.emailStatus,generatedAt:new Date().toISOString()}}];"
+        "jsCode": "const j=$json;return [{json:{requestId:j.requestId,itinerary:j.itinerary,destination:j.request.destination,request:{days:j.request.days,people:j.request.people,budget:j.request.budget,transport:j.request.transport,startDate:j.request.startDate,interests:j.request.interests,pace:j.request.pace},budgetAudit:j.budgetAudit,packing:j.packing,narration:j.narration,warnings:[...j.warnings,...(j.emailStatus==='failed'?['Không gửi được email; bạn vẫn có thể tải lịch trình.']:[])],emailSent:false,emailStatus:'not_requested',generatedAt:new Date().toISOString()}}];"
       },
       "position": [
         4080,
@@ -635,50 +544,6 @@
       "main": [
         [
           {
-            "node": "17 · Safe email template",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "17 · Safe email template": {
-      "main": [
-        [
-          {
-            "node": "18 · Email requested?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "19 · Send itinerary Gmail": {
-      "main": [
-        [
-          {
-            "node": "20 · Email delivery status",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "20 · Email delivery status": {
-      "main": [
-        [
-          {
-            "node": "22 · Assemble API response",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "21 · Email skipped": {
-      "main": [
-        [
-          {
             "node": "22 · Assemble API response",
             "type": "main",
             "index": 0
@@ -771,24 +636,6 @@
         [
           {
             "node": "13 · AI unavailable",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "18 · Email requested?": {
-      "main": [
-        [
-          {
-            "node": "19 · Send itinerary Gmail",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "21 · Email skipped",
             "type": "main",
             "index": 0
           }

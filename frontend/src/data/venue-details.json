@@ -1,0 +1,895 @@
+{
+  "Huế": [
+    {
+      "id": "hue-1",
+      "name": "Đại Nội Huế",
+      "category": "activities",
+      "address": "Lối vào Ngọ Môn, Hoàng thành Huế",
+      "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+      "latitude": 16.468,
+      "longitude": 107.576,
+      "coordinateSourceUrl": "https://cdt.gov.vn/data/ngo-mon",
+      "aliases": [
+        "Đại Nội",
+        "Hoàng Cung Huế",
+        "Hoàng thành Huế",
+        "Ngọ Môn"
+      ],
+      "prices": [
+        {
+          "label": "Vé người lớn",
+          "amount": 200000,
+          "unit": "người/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        },
+        {
+          "label": "Vé trẻ em 7–12 tuổi",
+          "amount": 40000,
+          "unit": "trẻ/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        }
+      ]
+    },
+    {
+      "id": "hue-2",
+      "name": "Chùa Thiên Mụ",
+      "category": "activities",
+      "address": "Đường Nguyễn Phúc Nguyên, khu Kim Long, Huế",
+      "sourceUrl": "https://whc.unesco.org/en/list/678/maps/",
+      "latitude": 16.454631,
+      "longitude": 107.54455,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/678/maps/",
+      "aliases": [
+        "Chùa Linh Mụ"
+      ]
+    },
+    {
+      "id": "hue-3",
+      "name": "Chợ Đông Ba",
+      "category": "activities",
+      "address": "Đường Trần Hưng Đạo, Huế",
+      "sourceUrl": "https://www.openstreetmap.org/way/161714451",
+      "latitude": 16.47253,
+      "longitude": 107.58866,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/161714451"
+    },
+    {
+      "id": "hue-4",
+      "name": "Lăng Tự Đức",
+      "category": "activities",
+      "address": "Khu di tích lăng vua Tự Đức, Huế",
+      "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+      "latitude": 16.432278,
+      "longitude": 107.565889,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/678/maps/",
+      "aliases": [
+        "Lăng vua Tự Đức",
+        "Khiêm Lăng"
+      ],
+      "prices": [
+        {
+          "label": "Vé người lớn",
+          "amount": 150000,
+          "unit": "người/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        },
+        {
+          "label": "Vé trẻ em 7–12 tuổi",
+          "amount": 30000,
+          "unit": "trẻ/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        }
+      ]
+    },
+    {
+      "id": "hue-khai-dinh",
+      "name": "Lăng Khải Định",
+      "category": "activities",
+      "address": "Khu di tích lăng vua Khải Định, Huế",
+      "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+      "latitude": 16.398969,
+      "longitude": 107.590321,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/678/maps/",
+      "aliases": [
+        "Lăng vua Khải Định",
+        "Ứng Lăng"
+      ],
+      "prices": [
+        {
+          "label": "Vé người lớn",
+          "amount": 150000,
+          "unit": "người/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        },
+        {
+          "label": "Vé trẻ em 7–12 tuổi",
+          "amount": 30000,
+          "unit": "trẻ/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        }
+      ]
+    },
+    {
+      "id": "hue-minh-mang",
+      "name": "Lăng Minh Mạng",
+      "category": "activities",
+      "address": "Khu di tích lăng vua Minh Mạng, Huế",
+      "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+      "latitude": 16.387733,
+      "longitude": 107.568876,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/678/maps/",
+      "aliases": [
+        "Lăng vua Minh Mạng",
+        "Hiếu Lăng"
+      ],
+      "prices": [
+        {
+          "label": "Vé người lớn",
+          "amount": 150000,
+          "unit": "người/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        },
+        {
+          "label": "Vé trẻ em 7–12 tuổi",
+          "amount": 30000,
+          "unit": "trẻ/lượt",
+          "sourceUrl": "https://hue.gov.vn/en-us/Home/Tourism/Details/tb/Hue-Monuments-Complex-721558",
+          "checkedAt": "2026-11-19",
+          "effectiveFrom": "2026-01-04"
+        }
+      ]
+    },
+    {
+      "id": "hue-morin",
+      "name": "Khách sạn Saigon Morin",
+      "category": "accommodation",
+      "address": "30 Lê Lợi, Huế",
+      "sourceUrl": "https://morinhotel.com.vn/",
+      "latitude": 16.46658,
+      "longitude": 107.5903,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/way/239566031",
+      "aliases": [
+        "Saigon Morin",
+        "Sài Gòn Morin"
+      ]
+    },
+    {
+      "id": "hue-madam-thu-2",
+      "name": "Madam Thu 2",
+      "category": "food",
+      "address": "04 Võ Thị Sáu, Huế",
+      "sourceUrl": "https://madamthu.com/",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Madam+Thu+2+Hue&query_place_id=ChIJ29Qv1xShQTERmIblzgCxH78",
+      "aliases": [
+        "Madam Thu 2 tại 04 Võ Thị Sáu"
+      ],
+      "prices": [
+        {
+          "label": "Bún bò Huế bò nhúng, chả cua",
+          "amount": 65000,
+          "unit": "tô",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bún thịt nướng",
+          "amount": 65000,
+          "unit": "tô",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bánh mì thịt nướng",
+          "amount": 55000,
+          "unit": "ổ",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bún chả giò",
+          "amount": 75000,
+          "unit": "tô",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bún bò Huế bò nhúng, xương heo, chả cua",
+          "amount": 68000,
+          "unit": "tô",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bánh khoái",
+          "amount": 68000,
+          "unit": "cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh nậm",
+          "amount": 50000,
+          "unit": "5 cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh lọc",
+          "amount": 50000,
+          "unit": "5 cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh bèo",
+          "amount": 50000,
+          "unit": "5 cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh ít",
+          "amount": 50000,
+          "unit": "4 cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Gỏi cuốn tôm thịt",
+          "amount": 90000,
+          "unit": "5 cuốn",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh ướt",
+          "amount": 78000,
+          "unit": "5 cái",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Nem rán",
+          "amount": 78000,
+          "unit": "5 cuốn",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Nem lụi",
+          "amount": 110000,
+          "unit": "5 xiên",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Vả trộn tôm thịt",
+          "amount": 145000,
+          "unit": "phần",
+          "sourceUrl": "https://madamthu.com/Menu%20ALC%20BAO%20VAT.pdf",
+          "checkedAt": "2026-11-19"
+        }
+      ],
+      "latitude": 16.4688686,
+      "longitude": 107.5954907,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/12412165616",
+      "priceNote": "Thực đơn ghi giá đã gồm VAT."
+    }
+  ],
+  "Đà Nẵng": [
+    {
+      "id": "my-khe",
+      "name": "Biển Mỹ Khê",
+      "category": "activities",
+      "address": "Khu bãi biển Mỹ Khê, Đà Nẵng",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q10796763",
+      "latitude": 16.07031,
+      "longitude": 108.2464,
+      "coordinateSourceUrl": "https://www.wikidata.org/wiki/Q10796763",
+      "aliases": [
+        "Bãi biển Mỹ Khê",
+        "Bãi tắm Mỹ Khê"
+      ]
+    },
+    {
+      "id": "marble",
+      "name": "Ngũ Hành Sơn · Thủy Sơn",
+      "category": "activities",
+      "address": "81 Huyền Trân Công Chúa, Đà Nẵng · ghim khu Thủy Sơn",
+      "sourceUrl": "https://visitdanang.travel/vi/kham-pha-dong-huyen-khong-da-nang-bi-an-linh-thieng-ngu-hanh-son",
+      "aliases": [
+        "Ngũ Hành Sơn",
+        "Núi Thủy Sơn",
+        "Động Huyền Không"
+      ],
+      "prices": [
+        {
+          "label": "Người lớn · cửa Thủy Sơn",
+          "amount": 40000,
+          "unit": "lượt",
+          "sourceUrl": "https://danangfantasticity.com/en/tin-tuc/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Học sinh, sinh viên · cửa Thủy Sơn",
+          "amount": 10000,
+          "unit": "lượt",
+          "sourceUrl": "https://danangfantasticity.com/en/tin-tuc/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich",
+          "checkedAt": "2026-11-19"
+        }
+      ],
+      "latitude": 16.0043044,
+      "longitude": 108.263527,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/1758586662"
+    },
+    {
+      "id": "hoian",
+      "name": "Phố cổ Hội An",
+      "category": "activities",
+      "address": "Khu phố cổ Hội An, Đà Nẵng · điểm đại diện khu di sản",
+      "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+      "latitude": 15.883333,
+      "longitude": 108.333333,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/948/maps/",
+      "aliases": [
+        "Khu phố cổ Hội An",
+        "Đô thị cổ Hội An",
+        "Hoi An Ancient Town"
+      ],
+      "prices": [
+        {
+          "label": "Gói tham quan 3 điểm di tích",
+          "amount": 80000,
+          "unit": "vé",
+          "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Gói tham quan mở rộng",
+          "amount": 120000,
+          "unit": "vé",
+          "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+          "checkedAt": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "danang-avora",
+      "name": "Avora Hotel",
+      "category": "accommodation",
+      "address": "170 Bạch Đằng, Hải Châu, Đà Nẵng",
+      "sourceUrl": "https://www.avorahotels.com/",
+      "aliases": [
+        "Khách sạn Avora",
+        "Avora Hotel Đà Nẵng"
+      ]
+    },
+    {
+      "id": "danang-grand-mercure",
+      "name": "Grand Mercure Danang",
+      "category": "accommodation",
+      "address": "Lô A1, khu biệt thự Đảo Xanh, Hòa Cường, Đà Nẵng",
+      "sourceUrl": "https://all.accor.com/hotel/7821/index.en.shtml",
+      "latitude": 16.048371,
+      "longitude": 108.227005,
+      "coordinateSourceUrl": "https://all.accor.com/hotel/7821/index.en.shtml",
+      "aliases": [
+        "Grand Mercure Đà Nẵng"
+      ]
+    },
+    {
+      "id": "danang-ba-duong",
+      "name": "Bánh xèo Bà Dưỡng",
+      "category": "food",
+      "address": "K280/23 Hoàng Diệu, Đà Nẵng",
+      "sourceUrl": "https://danangfantasticity.com/en/discovery/enjoy-da-nangs-signature-vietnamese-wraps",
+      "aliases": [
+        "Bánh xèo Bà Dương",
+        "Bánh Xèo Ba Duong"
+      ],
+      "latitude": 16.0588034,
+      "longitude": 108.2160349,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/4541527689"
+    },
+    {
+      "id": "danang-en-lounge",
+      "name": "EN Lounge Mikazuki",
+      "category": "food",
+      "address": "Tầng 4 khách sạn Mikazuki, khu du lịch Xuân Thiều, Nguyễn Tất Thành, Đà Nẵng",
+      "aliases": [
+        "EN Lounge"
+      ],
+      "sourceUrl": "https://mikazuki.com.vn/vn/en-lounge.html",
+      "priceNote": "Thực đơn đồ ăn từ 11:00 đến 22:00, gồm phí phục vụ và VAT.",
+      "prices": [
+        {
+          "label": "Bánh mì kẹp rau củ nướng",
+          "amount": 250000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Burger bò Wagyu Mikazuki",
+          "amount": 290000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Bánh mì vòng kẹp cá hồi xông khói",
+          "amount": 320000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Khoai tây chiên",
+          "amount": 140000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Chả giò hải sản",
+          "amount": 210000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Gỏi cuốn tôm thịt",
+          "amount": 190000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Bánh tiramisu",
+          "amount": 160000,
+          "unit": "phần",
+          "sourceUrl": "https://mikazuki.com.vn/vnt_upload/culinary/01_2026/Food_Menu.pdf",
+          "checkedAt": "2026-11-19"
+        }
+      ],
+      "mealHours": {
+        "from": "11:00",
+        "until": "22:00"
+      }
+    }
+  ],
+  "Hội An": [
+    {
+      "id": "hoian",
+      "name": "Phố cổ Hội An",
+      "category": "activities",
+      "address": "Khu phố cổ Hội An, Đà Nẵng · điểm đại diện khu di sản",
+      "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+      "latitude": 15.883333,
+      "longitude": 108.333333,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/948/maps/",
+      "aliases": [
+        "Khu phố cổ Hội An",
+        "Đô thị cổ Hội An",
+        "Hoi An Ancient Town"
+      ],
+      "prices": [
+        {
+          "label": "Gói tham quan 3 điểm di tích",
+          "amount": 80000,
+          "unit": "vé",
+          "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Gói tham quan mở rộng",
+          "amount": 120000,
+          "unit": "vé",
+          "sourceUrl": "https://hoianworldheritage.org.vn/vi/news/Du-lich-Hoi-An/cap-nhat-ve-tham-quan-khu-pho-co-hoi-an-hanh-trinh-cham-ve-nguyen-ban-giua-long-di-san-3033.hwh",
+          "checkedAt": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "id": "hoian-chua-cau",
+      "name": "Chùa Cầu",
+      "category": "activities",
+      "address": "Đường Trần Phú – Nguyễn Thị Minh Khai, khu phố cổ Hội An",
+      "sourceUrl": "https://www.hoianworldheritage.org.vn/vi/news/Diem-di-tich/Chua-Cau-8.hwh",
+      "latitude": 15.87719,
+      "longitude": 108.325968,
+      "coordinateSourceUrl": "https://www.wikidata.org/wiki/Q1091054",
+      "aliases": [
+        "Cầu Nhật Bản"
+      ]
+    },
+    {
+      "id": "hoian-la-siesta",
+      "name": "La Siesta Hoi An Resort & Spa",
+      "category": "accommodation",
+      "address": "132–134 Hùng Vương, khu Thanh Hà, Hội An",
+      "sourceUrl": "https://lasiestahoianresort.com/contact-us/",
+      "latitude": 15.8800118,
+      "longitude": 108.3163882,
+      "coordinateSourceUrl": "https://maps.app.goo.gl/hcGz2S7HTMiJmFMQ8",
+      "aliases": [
+        "La Siesta Hội An",
+        "La Siesta Hoi An"
+      ]
+    },
+    {
+      "id": "hoian-ba-le",
+      "name": "Bánh xèo Bá Lễ",
+      "category": "food",
+      "address": "45/51 Trần Hưng Đạo, Hội An",
+      "sourceUrl": "https://danangfantasticity.com/en/discovery/enjoy-da-nangs-signature-vietnamese-wraps",
+      "aliases": [
+        "Quán Bá Lễ"
+      ]
+    },
+    {
+      "id": "hoian-red-bean",
+      "name": "Red Bean Hội An",
+      "category": "food",
+      "address": "132 Hùng Vương, phường Hội An Tây, Đà Nẵng",
+      "sourceUrl": "https://hoian.redbeanrestaurants.com/",
+      "latitude": 15.8799905,
+      "longitude": 108.3163563,
+      "coordinateSourceUrl": "https://maps.app.goo.gl/8L3PTr6HVkGW5QLr7",
+      "mapUrl": "https://maps.app.goo.gl/8L3PTr6HVkGW5QLr7",
+      "aliases": [
+        "Red Bean Hoi An",
+        "Nhà hàng Red Bean"
+      ],
+      "prices": [
+        {
+          "label": "Cao lầu Hội An",
+          "amount": 219000,
+          "unit": "tô",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Mì Quảng",
+          "amount": 219000,
+          "unit": "tô",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm gà Hội An",
+          "amount": 239000,
+          "unit": "phần",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Phở gà Hội An",
+          "amount": 219000,
+          "unit": "tô",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Phở bò Hội An",
+          "amount": 239000,
+          "unit": "tô",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Mì xào giòn",
+          "amount": 219000,
+          "unit": "phần",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Chuối đốt rượu",
+          "amount": 159000,
+          "unit": "phần",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Kem New Zealand",
+          "amount": 79000,
+          "unit": "2 viên",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Hoa quả theo mùa",
+          "amount": 169000,
+          "unit": "đĩa",
+          "sourceUrl": "https://hoian.redbeanrestaurants.com/wp-content/uploads/2026/06/Red-Bean-Hoi-An_Ngu-Vi_Smallest.pdf",
+          "checkedAt": "2026-11-19"
+        }
+      ]
+    }
+  ],
+  "Ninh Bình": [
+    {
+      "id": "trang-an",
+      "name": "Tràng An",
+      "category": "activities",
+      "address": "Quần thể danh thắng Tràng An, Ninh Bình · điểm đại diện khu di sản",
+      "sourceUrl": "https://whc.unesco.org/en/list/1438/",
+      "latitude": 20.256667,
+      "longitude": 105.896389,
+      "coordinateSourceUrl": "https://whc.unesco.org/en/list/1438/maps/",
+      "aliases": [
+        "Khu du lịch Tràng An",
+        "Quần thể danh thắng Tràng An"
+      ]
+    }
+  ],
+  "Hà Nội": [
+    {
+      "id": "ha-noi-1",
+      "name": "Hồ Hoàn Kiếm",
+      "category": "activities",
+      "address": "Khu vực Tháp Rùa, Hồ Hoàn Kiếm, Hà Nội",
+      "sourceUrl": "https://vietnam.travel/places-to-go/northern-vietnam/ha-noi",
+      "latitude": 21.027778,
+      "longitude": 105.852222,
+      "coordinateSourceUrl": "https://www.wikidata.org/wiki/Q1134533",
+      "aliases": [
+        "Hồ Gươm",
+        "Tháp Rùa"
+      ]
+    },
+    {
+      "id": "hanoi-lasiesta-mamay",
+      "name": "La Siesta Classic Mã Mây",
+      "category": "accommodation",
+      "address": "94 Mã Mây, phường Hoàn Kiếm, Hà Nội",
+      "sourceUrl": "https://lasiestahotels.com/mamay/contact",
+      "aliases": [
+        "La Siesta Classic Ma May"
+      ]
+    },
+    {
+      "id": "hanoi-pho-bat-dan",
+      "name": "Phở Gia Truyền Bát Đàn",
+      "category": "food",
+      "address": "49 Bát Đàn, phường Hoàn Kiếm, Hà Nội",
+      "sourceUrl": "https://hanoigo.hanoi.gov.vn/restaurant/pho-gia-truyen",
+      "latitude": 21.0341,
+      "longitude": 105.8467,
+      "coordinateSourceUrl": "https://www.openstreetmap.org/node/5116302421",
+      "aliases": [
+        "Phở Bát Đàn",
+        "Phở Gia Truyền"
+      ]
+    },
+    {
+      "id": "hanoi-viet-traditional",
+      "name": "Viet Traditional Cuisine",
+      "category": "food",
+      "address": "79 Hàng Bồ, Hoàn Kiếm, Hà Nội",
+      "sourceUrl": "https://viettraditionalrestaurant.com/",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=79+Hang+Bo+Hanoi",
+      "prices": [
+        {
+          "label": "Cơm chả lá lốt",
+          "amount": 95000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm gà sốt chua ngọt",
+          "amount": 95000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm cá kho tộ",
+          "amount": 95000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm cà ri kiểu Ấn Độ",
+          "amount": 105000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm gà Singapore",
+          "amount": 110000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cơm rang chay",
+          "amount": 100000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Mỳ xào chay",
+          "amount": 100000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Súp Minestrone",
+          "amount": 60000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Tempura rau",
+          "amount": 95000,
+          "unit": "phần",
+          "sourceUrl": "https://viettraditionalrestaurant.com/wp-content/uploads/2026/08/Menu-79-Hang-Bo.pdf",
+          "checkedAt": "2026-11-19"
+        }
+      ]
+    }
+  ],
+  "TP. Hồ Chí Minh": [
+    {
+      "id": "tp-ho-chi-minh-1",
+      "name": "Chợ Bến Thành",
+      "category": "activities",
+      "address": "Chợ Bến Thành, TP. Hồ Chí Minh",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q3232879",
+      "latitude": 10.772521,
+      "longitude": 106.698019,
+      "coordinateSourceUrl": "https://www.wikidata.org/wiki/Q3232879"
+    },
+    {
+      "id": "saigon-la-siesta",
+      "name": "La Siesta Premium Sài Gòn",
+      "category": "accommodation",
+      "address": "180–188 Lý Tự Trọng, TP. Hồ Chí Minh",
+      "sourceUrl": "https://lasiestahotels.com/saigon/",
+      "aliases": [
+        "La Siesta Premium Saigon"
+      ]
+    }
+  ],
+  "Khánh Hòa": [
+    {
+      "id": "nhatrang-sailing-club",
+      "name": "Sailing Club Nha Trang",
+      "category": "food",
+      "address": "72–74 Trần Phú, Nha Trang, Khánh Hòa",
+      "sourceUrl": "https://sailingclubnhatrang.com/",
+      "priceNote": "Giá niêm yết chưa gồm VAT 10% và phí phục vụ 5%. Dự toán bữa dùng mức đã cộng hai khoản, tính VAT trên cả phí phục vụ.",
+      "mealPriceMultiplier": 1.155,
+      "prices": [
+        {
+          "label": "Súp tôm Thái",
+          "amount": 250000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cá kho tộ",
+          "amount": 250000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cá chẽm tẩm bột chiên giòn",
+          "amount": 280000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Mực nướng",
+          "amount": 310000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cá chẽm nướng thảo mộc",
+          "amount": 310000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Cá hồi nướng kiểu Nhật",
+          "amount": 370000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Vẹm xanh kiểu Thái",
+          "amount": 350000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Tôm cháy tỏi",
+          "amount": 280000,
+          "unit": "phần",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19",
+          "main": true
+        },
+        {
+          "label": "Lẩu hải sản",
+          "amount": 400000,
+          "unit": "nồi",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Hải sản nướng kiểu Việt",
+          "amount": 485000,
+          "unit": "đĩa",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19"
+        },
+        {
+          "label": "Hải sản nướng dùng chung",
+          "amount": 790000,
+          "unit": "đĩa",
+          "sourceUrl": "https://sailingclubnhatrang.com/wp-content/uploads/2025/01/Sandal-Menu-Eng-Viet.pdf",
+          "checkedAt": "2026-11-19"
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normalizeRequest, validateRequest, planBudget, finalizeTrip, applyRequestPatch, guidePrompt, parseGuide, makeDemoProposal } from '../frontend/tour-engine.js';
-import { makeDemo } from '../frontend/core.js';
-import { catalog } from '../frontend/catalog.js';
+import { normalizeRequest, validateRequest, planBudget, finalizeTrip, applyRequestPatch, guidePrompt, parseGuide, makeDemoProposal } from '../frontend/src/features/trips/tour-engine.js';
+import { makeDemo } from '../frontend/src/features/trips/trip-utils.js';
+import catalog from '../frontend/src/data/catalog.json' with { type: 'json' };
 const request = normalizeRequest({ destination: 'Đà Nẵng', days: 3, people: 3, budget: 12000000, transport: 'Ô tô', costSettings: { arrivalKnown: true, arrivalPerPerson: 1500000, roomPerNight: 600000, peoplePerRoom: 2, foodPerPersonDay: 200000, localTransportPerDay: 300000, reservePercent: 10 } });
 const wf = JSON.parse(await readFile(new URL('../workflows/AI Tourism v3.json', import.meta.url), 'utf8'));
 const get = n => wf.nodes.find(node => node.name.startsWith(n));
@@ -60,18 +60,35 @@ test('catalog covers all 21 destinations with HTTPS primary sources and review d
     for(const p of context.places) assert.ok(p.sourceIds.every(id=>ids.has(id)));
   }
 });
-test('v3 workflow keeps 30 connected nodes and separate webhook paths', () => {
-  assert.equal(wf.nodes.length,30); assert.equal(get('01').parameters.path,'generate-trip-v3'); assert.equal(get('24').parameters.path,'virtual-guide-v3');
+test('v3 workflow keeps 24 connected nodes and separate webhook paths', () => {
+  assert.equal(wf.nodes.length,24); assert.equal(get('01').parameters.path,'generate-trip-v3'); assert.equal(get('24').parameters.path,'virtual-guide-v3');
   for(const n of wf.nodes.filter(n=>n.type.endsWith('.code'))) new Function('$json','$','$input',n.parameters.jsCode);
   for(const branches of Object.values(wf.connections)) for(const edges of Object.values(branches)) for(const edge of edges.flat()) assert.ok(wf.nodes.some(n=>n.name===edge.node));
 });
-test('v3 node execution covers generation, safe email and conversational revision', () => {
+test('v3 reports truncated AI JSON and gives the model output headroom', () => {
+  const base = run('08', { request, destinationContext: catalog['Đà Nẵng'], requestId: 'truncation-test' });
+  const state = { [get('08').name]: base };
+  const response = run('11', { text: '{"title":"Lịch trình bị cắt' }, state);
+  assert.equal(response.valid, false);
+  assert.equal(response.code, 'AI_OUTPUT_TRUNCATED');
+  assert.equal(response.requestId, 'truncation-test');
+  assert.equal(run('11', { text: 'not JSON' }, state).code, 'AI_INVALID_OUTPUT');
+  assert.equal(get('10').parameters.options.maxTokens, 8192);
+});
+test('v3 includes checked addresses in the tour prompt', () => {
+  const placeOptions = [{ id: 'hue-morin', category: 'accommodation', name: 'Saigon Morin', address: '30 Lê Lợi' }];
+  const normalized = run('02', { body: { ...request, placeOptions } });
+  const built = run('08', { ...normalized, destinationContext: catalog['Đà Nẵng'] });
+  assert.match(built.prompt, /Saigon Morin/);
+  assert.match(built.prompt, /30 Lê Lợi/);
+});
+test('v3 node execution covers generation and conversational revision', () => {
   let data=run('02',{body:request}); data=run('03',data); assert.equal(data.valid,true);
   data=run('06',data);data=run('07',data);data=run('08',data);assert.ok(!data.prompt.includes('email'));
   const state={ [get('08').name]:data };
   data=run('11',{text:JSON.stringify(makeDemo(request).itinerary)},state);assert.equal(data.valid,true);
-  data=run('14',data);data=run('15',data);data=run('16',data);data=run('17',data);assert.ok(data.html.includes('Vé khứ hồi'));assert.ok(data.html.includes('UNESCO'));
-  data=run('21',data);const t=run('22',data);assert.equal(t.schemaVersion,3);assert.equal(t.request.email,undefined);assert.equal(t.budgetAudit.nights,2);
+  data=run('14',data);data=run('15',data);data=run('16',data);assert.ok(data.narration.includes('Tổng dự toán'));
+  const t=run('22',data);assert.equal(t.schemaVersion,3);assert.equal(t.request.email,undefined);assert.equal(t.budgetAudit.nights,2);
   const base=run('25',{body:{mode:'edit',question:'Thay điểm ngày 2',request:t.request,itinerary:t.itinerary}});assert.equal(base.valid,true);
   const reply=run('28',{text:JSON.stringify({answer:'Đề xuất mới',requestPatch:{budget:11000000},itinerary:t.itinerary})},{[get('25').name]:base});assert.equal(reply.status,200);assert.equal(reply.proposal.request.budget,11000000);
   const error=run('28',{text:'not JSON'},{[get('25').name]:base});assert.equal(error.status,422);

@@ -158,7 +158,7 @@ function itineraryShape() {
   return { title: 'string', summary: 'string', days: [{ day: 1, title: 'string', activities: [{ time: '08:00', name: 'string', description: 'string', category: 'activities', cost: 0, location: 'string', placeId: '' }] }], tips: ['string'] };
 }
 function itineraryRules() {
-  return 'Giờ tăng dần, 3–6 hoạt động/ngày. category chỉ nhận activities,food,transport,accommodation. Chỉ activities có cost là vé/trải nghiệm ước tính CHO CẢ NHÓM. Các category còn lại cost=0 vì chi phí đã tính riêng trong fixedBudget, không lặp khoản tiền. Ưu tiên vé trong activityAllowance. Không tự thay đơn giá người dùng. placeId khớp địa điểm trong context hoặc để trống; không gán nguồn cho địa điểm khác. Không khẳng định giá hay giờ mở cửa hiện tại vì chưa có dữ liệu xác minh. Khi chỉnh tour, giữ các phần không bị yêu cầu thay đổi.';
+  return 'Mỗi ngày có 3–4 hoạt động theo thứ tự giờ tăng dần (HH:mm). Mô tả mỗi hoạt động tối đa một câu ngắn, khoảng 120 ký tự. Trả JSON gọn, đủ tất cả các ngày. category chỉ nhận activities,food,transport,accommodation. Chỉ activities có cost là vé/trải nghiệm ước tính CHO CẢ NHÓM. Các category còn lại cost=0 vì chi phí đã tính riêng trong fixedBudget, không lặp khoản tiền. Ưu tiên vé trong activityAllowance. Không tự thay đơn giá người dùng. placeId khớp địa điểm trong context hoặc để trống; không gán nguồn cho địa điểm khác. Không khẳng định giá hay giờ mở cửa hiện tại vì chưa có dữ liệu xác minh. Khi chỉnh tour, giữ các phần không bị yêu cầu thay đổi.';
 }
 function itineraryPrompt(r, context, previous = null, instruction = '') {
   const { email, sendEmail, ...preferences } = r;
@@ -244,4 +244,4 @@ function makeDemoProposal(question, trip) {
   return { answer: 'Bản demo: ' + description, proposal: finalizeTrip(r, itinerary, { demo: true, requestId: 'demo-edit-' + Date.now(), revision: (trip.revision || 0) + 1, emailStatus: 'not_requested', packing: trip.packing }) };
 }
 
-const j=$json;return [{json:{schemaVersion:3,action:j.action,requestId:j.requestId,revision:j.revision||0,itinerary:j.itinerary,destination:j.request.destination,request:publicRequest(j.request),budgetAudit:j.budgetAudit,packing:j.packing,narration:j.narration,sources:j.sources,destinationContext:j.destinationContext,warnings:[...j.warnings,...(j.emailStatus==='failed'?['Không gửi được email; bạn vẫn có thể tải lịch trình.']:[])],emailSent:j.emailSent,emailStatus:j.emailStatus,generatedAt:new Date().toISOString()}}];
+const j=$json;return [{json:{schemaVersion:3,requestId:j.requestId,revision:0,itinerary:j.itinerary,destination:j.request.destination,request:publicRequest(j.request),budgetAudit:j.budgetAudit,packing:j.packing,narration:j.narration,sources:j.sources,destinationContext:j.destinationContext,warnings:j.warnings,emailSent:false,emailStatus:'not_requested',generatedAt:new Date().toISOString()}}];

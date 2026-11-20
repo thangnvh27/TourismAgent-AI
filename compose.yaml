@@ -1,0 +1,38 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - vietjourney-mongo:/data/db
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mongosh --quiet --eval '
+          try { if (!rs.status().ok) quit(1) }
+          catch (error) {
+            if (error.code !== 94) quit(1);
+            rs.initiate({_id: "rs0", members: [{_id: 0, host: "localhost:27017"}]});
+          }
+          quit(db.hello().isWritablePrimary ? 0 : 1)'
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  mailpit:
+    image: axllent/mailpit:v1.27.4
+    profiles: [mail-test]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - vietjourney-mail:/data
+
+volumes:
+  vietjourney-mongo:
+  vietjourney-mail:

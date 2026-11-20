@@ -1,30 +1,36 @@
-# Backend Firebase đã được áp dụng
-
-Dự án sử dụng n8n Cloud qua `N8N_TRIP_URL` và `N8N_GUIDE_URL` trong `.env`. Khởi động backend bằng `npm.cmd start`; khi chuyển tài khoản Cloud, cập nhật hai Production URL rồi khởi động lại backend.
-
-Kết quả kiểm tra ngày 23/10/2026: [REVIEW-2026-10-23.md](REVIEW-2026-10-23.md). Local qua kiểm thử; n8n thật đang trả HTTP 500 và Firestore còn thiếu chỉ mục phục hồi job/email.
-
-Đọc [BACKEND-FIREBASE.md](BACKEND-FIREBASE.md) để cấu hình đăng nhập, Firestore và chạy backend mới. Hướng dẫn backend cũ bên dưới được giữ để tham khảo; AI/lưu cloud hiện yêu cầu Firebase và đăng nhập.
-
 # Vietjourney · AI Tourism v3
 
-Ứng dụng lập lịch trình du lịch Việt Nam bằng AI, dùng frontend HTML/CSS/JavaScript, server Node.js và workflow n8n v3 **30 node** (v2 có 29). Có demo không cần API, hướng dẫn viên bằng giọng nói, email, lưu trên trình duyệt và xuất lịch trình.
+Vietjourney lập lịch trình du lịch Việt Nam, tính dự toán, lưu tour, hỗ trợ hướng dẫn viên An và xuất hoặc gửi lịch trình. Ứng dụng dùng React, Spring Boot và MongoDB. Workflow n8n v3 xử lý AI và email. Spring Boot xử lý đăng ký và đăng nhập bằng email/mật khẩu với MongoDB.
 
 ## Chạy ứng dụng
 
-Yêu cầu Node.js 20+. Chạy `npm.cmd install` để cài dependency Firebase Admin. Không cần Python hoặc `.venv`.
+Cần Node.js 22+, Java 17+, Maven và Docker Compose nếu chạy MongoDB local. Có thể dùng URI của MongoDB Atlas hoặc replica set sẵn có. API dùng giao dịch MongoDB khi lưu tour, cập nhật phiên bản và ghi nhận yêu cầu. [Tài liệu giao dịch MongoDB](https://www.mongodb.com/docs/manual/core/transactions/)
 
-```powershell
-Copy-Item .env.example .env # Chỉ chạy nếu chưa có .env
-npm.cmd start
+Chỉ tạo `.env` từ `.env.example` nếu chưa có file. Giữ cấu hình n8n đang sử dụng. Với MongoDB local, mặc định Spring Boot dùng replica set `rs0` ở cổng 27017. Với Atlas, thêm `MONGODB_URI` và `MONGODB_DATABASE` vào `.env`.
+
+```sh
+docker compose up -d --wait mongodb
+npm ci
+npm run build:app
+npm start
 ```
 
-Mở http://localhost:3000. Nếu cổng đã được sử dụng, dừng server cũ bằng Ctrl+C. Để đọc `.env` mới, phải khởi động lại server. API key OpenAI và Gmail OAuth nằm trong Credentials của n8n, không đặt trong frontend.
+Mở [http://localhost:3000](http://localhost:3000). `PORT` trong `.env` có thể đổi cổng. Spring Boot phục vụ cả React và API cùng địa chỉ. Đăng ký, đăng nhập và lưu tài khoản cần MongoDB. Tạo tour AI và hỏi An cần n8n. Gửi email cần cấu hình SMTP trên Spring Boot. Chế độ demo tạo và lưu tour trên trình duyệt.
+
+Để phát triển, chạy `npm run dev:api` ở một terminal và `npm run dev` ở terminal khác. Mở địa chỉ Vite in ra, mặc định là [http://localhost:5173](http://localhost:5173). Vite chuyển tiếp `/api` tới Spring Boot. Nếu để frontend và backend ở hai cổng khác mặc định, đặt `PORT` hoặc `VITE_API_TARGET` phù hợp.
+
+### Tài khoản và dữ liệu MongoDB
+
+Chọn **Đăng nhập** rồi tích **Tạo tài khoản mới**. Mật khẩu dài từ 8 đến 128 ký tự. MongoDB lưu hồ sơ và mã băm mật khẩu trong `users`, lưu phiên đăng nhập trong `sessions` và lưu lịch trình chi tiết trong `itineraries`. `vietjourney_documents` giữ thông tin tóm tắt chuyến đi, lịch sử chỉnh sửa và tác vụ. Phiên hết hạn sau bảy ngày hoặc khi đăng xuất. Khi triển khai HTTPS qua reverse proxy, đặt `AUTH_COOKIE_SECURE=true`.
+
+Tài khoản từ hệ thống đăng nhập cũ cần đăng ký lại. Lịch trình MongoDB đã có giữ nguyên ID chủ sở hữu cũ. Việc đăng ký lại bằng cùng email chưa chuyển quyền sở hữu lịch trình. Tour lưu trên trình duyệt có thể đồng bộ sau khi đăng nhập. Tour AI được ghi vào `itineraries` khi tạo thành công. Khi nâng cấp, Spring Boot tự chuyển chi tiết tour cũ vào collection này và giữ nguyên ID, chủ sở hữu cùng phiên bản.
+
+`npm run cleanup` báo các bản ghi MongoDB đủ điều kiện dọn. `npm run cleanup:apply` áp dụng theo lô và giữ các chuyến đi đã lưu.
 
 ## Chuyển từ workflow v2 sang v3
 
-1. Import `workflows/AI Tourism v3.json` thành **workflow mới** trong n8n. Workflow v2 và file v2 được giữ để quay lại khi cần.
-2. Gán credential cho `10 · OpenAI chat model` và `19 · Send itinerary Gmail` như workflow đang chạy. Một model được nối với cả lập tour và hướng dẫn viên.
+1. Import `workflows/AI Tourism v3 - 21 destinations.json` vào n8n để có đủ 21 điểm đến.
+2. Gán credential OpenAI cho node chat model. Việc gửi email được cấu hình bằng SMTP trên Spring Boot.
 3. Publish/activate v3. Hai Production URL mới là `/webhook/generate-trip-v3` và `/webhook/virtual-guide-v3`. Không dùng `/webhook-test/` cho ứng dụng thường xuyên.
 4. Sau khi publish, chuyển `.env` sang các URL mới. Có thể dùng:
 
@@ -35,6 +41,14 @@ Mở http://localhost:3000. Nếu cổng đã được sử dụng, dừng serve
    Lệnh giữ nguyên tên miền và các thiết lập còn lại. Nếu n8n có URL đặc biệt hoặc proxy có prefix riêng, nhập chính xác Production URL từ node Webhook thay vì dùng lệnh trên.
 5. Dừng server cũ, chạy lại `npm.cmd start`, tải lại frontend.
 6. Bỏ chọn demo; tạo tour không gửi email trước. Kết quả phải có bảng 6 khoản ngân sách và khối nguồn tham khảo. Sau đó thử chat ở chế độ **Chỉnh tour**. Chỉ gửi email khi người dùng tích chọn và cung cấp địa chỉ.
+
+Spring Boot lưu lịch sử hỏi đáp theo chuyến đi trong MongoDB và gửi tối đa sáu tin nhắn gần nhất cho n8n. `DAILY_GENERATE_LIMIT` đặt số lượt tạo có đầu vào hợp lệ mỗi tài khoản mỗi ngày UTC. Lượt thiếu ngân sách được trả về trước khi đưa vào hàng đợi.
+
+### Workflow MongoDB nâng cấp
+
+File `workflows/Vietjourney MongoDB - nang cap.json` giữ nguyên hai Production URL v3. Khi import thành workflow mới, chọn lại credential và model chat, rồi tắt workflow cũ trước khi publish để tránh trùng đường dẫn. Bản xuất di động để trống credential. n8n kiểm tra ngân sách trước model, thử lại tối đa một lần với yêu cầu ngắn hơn khi JSON lịch trình sai và lần đầu kết thúc trong 40 giây. Thời gian chạy tối đa của workflow là 105 giây. Lỗi từ nhà cung cấp AI được trả về cho ứng dụng với thông báo riêng.
+
+Để nâng cấp một bản export cùng cấu trúc, chạy `node scripts/upgrade-mongo-workflow.mjs INPUT OUTPUT`. Dùng hai đường dẫn khác nhau để giữ bản gốc.
 
 Quay về URL v2 bằng `node scripts/use-workflow.mjs v2` rồi khởi động lại server. Frontend vẫn đọc được tour v2; tour v2 không có đủ dữ liệu để chỉnh bằng tính năng v3.
 
@@ -69,11 +83,37 @@ Khi kết quả v3 vượt ngân sách, frontend tự tính một phương án t
 
 Nếu chi phí cố định + dự phòng đã cao hơn ngân sách, hệ thống nêu số tiền thiếu; không tự sửa đơn giá hay giả vờ tour đã đủ tiền. Điều chỉnh số ngày/người, đơn giá hoặc ngân sách trong form, hoặc yêu cầu chat thay đổi số ngày/người.
 
-Sau khi áp dụng chỉnh sửa, bấm **Gửi email bản này**, nhập người nhận và bấm gửi. API `/api/email` kiểm tra lịch trình, rồi chuyển nguyên bản đó vào nhánh **30 · Email existing itinerary? → 14 → … → Gmail**, bỏ qua AI. Tổng tiền được tính lại từ lịch trình và đơn giá; không tin tổng tiền do trình duyệt gửi. Nhánh tạo tour ban đầu vẫn hỗ trợ lựa chọn gửi email trong form.
+### Gửi lịch trình qua SMTP
 
-**Cần cập nhật cloud:** dùng nội dung mới của `workflows/AI Tourism v3.json` để thay workflow v3 hiện tại, chọn lại credential OpenAI/Gmail nếu cần và **Publish**. Giữ đường dẫn `generate-trip-v3` và `virtual-guide-v3`; không để hai workflow active có cùng webhook path. Hai file patch 25/28 chỉ cập nhật chat, không bổ sung nhánh email mới. Không cần đổi URL trong `.env` khi giữ nguyên các path. Server sẽ thử một yêu cầu email thiếu dữ liệu để nhận biết nhánh mới; nếu cloud vẫn dùng bản cũ, server dừng với hướng dẫn cập nhật, không gửi lịch trình vào nhánh tạo AI cũ.
+Để thử trên máy cục bộ, chạy `docker compose --profile mail-test up -d mailpit`, đặt các giá trị dưới đây vào `.env` rồi khởi động lại Spring Boot. Mở [Mailpit](http://localhost:8025) để xem thư thử nghiệm.
 
-Các lần gửi cùng nội dung đến cùng người nhận được gộp trong 10 phút, kể cả trường hợp mất kết nối khiến kết quả chưa rõ. Kiểm tra hộp thư và execution trước khi thử lại. Bộ nhớ chặn trùng nằm trong tiến trình server, mất khi khởi động lại; chưa bảo đảm gửi đúng một lần trên nhiều server hoặc sau restart. Demo không gửi email.
+```env
+SMTP_HOST=127.0.0.1
+SMTP_PORT=1025
+SMTP_FROM=vietjourney@localhost.test
+SMTP_AUTH=false
+SMTP_STARTTLS=false
+SMTP_SSL=false
+SMTP_TEST_MODE=true
+```
+
+Điền thông số do nhà cung cấp email cấp vào `.env` rồi khởi động lại Spring Boot. Cấu hình cổng 587 với STARTTLS thường có dạng sau.
+
+```env
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_FROM=sender@example.com
+SMTP_USERNAME=sender@example.com
+SMTP_PASSWORD=
+SMTP_AUTH=true
+SMTP_STARTTLS=true
+SMTP_SSL=false
+SMTP_TEST_MODE=false
+```
+
+Nếu nhà cung cấp dùng TLS trực tiếp trên cổng 465, đặt `SMTP_PORT=465`, `SMTP_SSL=true` và `SMTP_STARTTLS=false`. Địa chỉ `SMTP_FROM` cần được nhà cung cấp cho phép gửi. Giữ mật khẩu hoặc khóa SMTP trong `.env` của backend.
+
+Chọn **Gửi lịch trình đến email của tài khoản** khi tạo tour. Với chuyến đi đã lưu, bấm **Gửi email bản này** rồi xác nhận địa chỉ tài khoản hiển thị trong hộp thoại. Backend lấy người nhận từ tài khoản đăng nhập và gửi đúng phiên bản đã lưu trong MongoDB. Các yêu cầu gửi lại cùng phiên bản đến cùng người nhận trả về trạng thái đã ghi nhận trong MongoDB. Khi máy chủ SMTP chưa xác nhận, hãy kiểm tra hộp thư trước khi tạo lượt gửi khác. Nếu SMTP chưa được cấu hình, có thể tải lịch trình từ giao diện.
 
 Giới hạn request dùng chung là **512 KiB UTF-8**. Server nối Buffer trước khi giải mã để không hỏng tiếng Việt khi ký tự bị chia giữa các chunk. Chat chỉ gửi ngữ cảnh có mô tả rút gọn, giới hạn **128 KiB**; đầy đủ mô tả được giữ trên frontend và trong email. Khi AI trả lại mô tả rút gọn của hoạt động giữ nguyên, parser khôi phục mô tả gốc. Ngữ cảnh quá lớn vẫn được từ chối bằng thông báo rõ ràng. Giới hạn 14 ngày và 12 hoạt động/ngày không đổi.
 
@@ -83,35 +123,38 @@ Demo hỗ trợ ba mẫu chỉnh trên, có ghi rõ là demo. AI v3 xử lý yê
 
 ## Dữ liệu điểm đến có nguồn
 
-`frontend/catalog.js` là danh mục được biên tập, dùng chung cho demo và được nhúng vào code node n8n khi build workflow. Mỗi nguồn có ID, URL HTTPS và ngày kiểm tra **10/10/2026**. Thông tin nền lấy từ Vietnam Tourism và UNESCO; hiện có 6 điểm đến với độ phủ khác nhau. Có thể bổ sung địa điểm bằng cùng cấu trúc khi tìm được nguồn hỗ trợ.
+`frontend/src/data/catalog.json` là danh mục được biên tập, dùng chung cho demo và được nhúng vào code node n8n khi build workflow. Mỗi nguồn có ID, URL HTTPS và ngày kiểm tra **10/10/2026**. Thông tin nền lấy từ Vietnam Tourism và UNESCO; hiện có 6 điểm đến với độ phủ khác nhau. Có thể bổ sung địa điểm bằng cùng cấu trúc khi tìm được nguồn hỗ trợ.
 
 Nhãn nguồn chỉ được gán khi tên hoạt động phù hợp với địa điểm trong danh mục. Model không được tự tạo URL nguồn. Một nguồn điểm đến không xác minh toàn bộ lịch trình, quãng đường, tính phù hợp cho trẻ, thời tiết, giờ mở cửa hay giá vé. Các trường này chưa có dữ liệu trực tiếp, ứng dụng yêu cầu kiểm tra riêng.
+
+Mỗi ngày có bản đồ với các điểm dừng đối chiếu được tọa độ. Các điểm còn lại có liên kết tìm theo tên hoặc mở địa chỉ đã công bố nếu có. Dữ liệu địa điểm mở rộng nằm trong `frontend/src/data/venue-details.json`, hiện bao phủ một số điểm tại Huế, Đà Nẵng, Hội An, Ninh Bình, Hà Nội và TP. Hồ Chí Minh. Khi tạo tour, Spring Boot gửi danh sách này vào n8n và gắn địa chỉ, tọa độ và nguồn giá từ dữ liệu đã đối chiếu vào kết quả.
+
+Giá vé và món ăn có nguồn được hiển thị theo đơn vị và ngày đối chiếu. Với món chính được chọn từ đúng thực đơn, bảng ngân sách tính một phần mỗi người theo giá nguồn. Các bữa còn lại giữ phần tương ứng trong dự toán ăn uống, với tối thiểu ba suất dự trù mỗi ngày. Giá phòng phụ thuộc ngày ở, số khách và loại phòng. Bản đồ dùng Leaflet và tile OpenStreetMap, có thể đổi máy chủ tile qua `VITE_TRIP_MAP_TILE_URL`.
+
+Đặt `APISH_MENU_KEY` trong `.env` của Spring Boot rồi khởi động lại để tra thực đơn GrabFood qua [API.SH](https://api.sh/docs/grabfood-search) theo khu vực tham quan của 21 điểm đến. Mỗi lượt tra mới dùng tối đa một yêu cầu tìm quán và bốn yêu cầu đọc thực đơn, với kết quả trong bộ nhớ 30 phút khi có dữ liệu. Quán cần xuất hiện trong nguồn và có giá món bằng VND ở đúng chi nhánh. Giá GrabFood dùng để tham khảo, có thể khác giá tại quán và chưa gồm phí giao hàng hay món gọi thêm. Khi chưa cấu hình khóa hoặc nguồn chưa có thực đơn, ứng dụng dùng thực đơn đã lưu trong danh mục nếu có và hiện phần dự trù cho các bữa còn lại.
+
 
 Khi cập nhật nguồn, sửa danh mục rồi chạy `node scripts/build-workflow-v3.mjs`, import lại nội dung code node/publish trong n8n. Chỉ sửa file local không tự thay workflow đã publish trên cloud.
 
 ## Kiến trúc và API
 
+Mã React nằm trong `frontend/src/`. `app/` ghép các khu vực trên trang và kết nối thao tác trình duyệt. `features/` chia theo đăng nhập, khám phá điểm đến, lập kế hoạch, hướng dẫn viên và chuyến đi. `data/` chứa danh mục dùng chung, `shared/http/` xử lý yêu cầu HTTP và `styles/` chứa CSS dùng trên nhiều khu vực.
+
 ```mermaid
 flowchart LR
-  Browser[Frontend + Voice] --> Server[Node.js proxy]
-  Server --> Trip[Webhook tạo tour]
-  Server --> Guide[Webhook hỏi đáp / đề xuất chỉnh]
-  Catalog[Danh mục nguồn] --> Prompt[Prompt + kiểm tra nguồn]
-  Trip --> Prompt --> AI[OpenAI model]
-  AI --> Audit[Kiểm tra schema + tính ngân sách]
-  Audit --> Email{Người dùng yêu cầu email?}
-  Email --> Gmail[Gmail]
-  Email --> Response[JSON kết quả]
-  Guide --> AI
+  Browser[React] --> API[Spring Boot]
+  API --> DB[MongoDB]
+  API --> N8N[n8n v3]
+  N8N --> AI[OpenAI]
+  API --> Mail[Máy chủ SMTP]
 ```
 
-- `GET /api/config`: chỉ trả trạng thái đã điền URL; không phải kiểm tra credential hoặc xác nhận workflow đã publish.
-- `POST /api/trip`: điểm đến, số ngày/người, ngân sách, sở thích, điểm xuất phát, `costSettings`, tùy chọn email.
-- `POST /api/guide`: `mode=ask|edit`, câu hỏi, request hiện tại, itinerary, revision và lịch sử tối đa 6 tin. Ask trả answer/sources; edit trả answer/proposal.
-- `POST /api/email`: `{email, trip: {schemaVersion:3, request, itinerary, revision, demo:false}}`; gửi bản hiện tại, không gọi AI.
-- Webhook trả schemaVersion=3; proposal không áp dụng hoặc gửi mail tự động.
-
-Server chỉ bind loopback để dùng local. Muốn triển khai public cần HTTPS, bảo vệ webhook, xác thực người dùng, giới hạn gọi AI và chính sách lưu dữ liệu phù hợp. Nhận dạng/đọc giọng nói phụ thuộc trình duyệt và giọng thiết bị. Trình duyệt có thể dùng dịch vụ nhận dạng bên ngoài; người dùng chủ động bấm micro.
+- `GET /api/health` kiểm tra MongoDB. `GET /api/config` báo trạng thái cấu hình mà trình duyệt cần.
+- `POST /api/trip` và `POST /api/guide` nhận `Idempotency-Key`, trả mã job để thăm dò qua `GET /api/jobs/{jobId}`.
+- `/api/trips` quản lý tour, phân trang, nhập tour từ trình duyệt, hội thoại, đề xuất, duyệt và hoàn tác.
+- `POST /api/email` nhận `{ tripId, expectedRevision, email }` để gửi phiên bản đã lưu.
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/session` và `POST /api/auth/logout` quản lý tài khoản và phiên bằng cookie HTTP-only. Đọc, sửa và xóa tour được giới hạn theo chủ sở hữu.
+- Danh mục dùng chung giữa React, Spring Boot và trình tạo workflow ở `frontend/src/data/catalog.json`. Web Speech API dùng khả năng nhận dạng và giọng đọc có trên trình duyệt.
 
 ## Kiểm tra
 
@@ -123,13 +166,14 @@ Sau đợt rà soát, prompt chỉnh tour đã được sửa để chỉ có m�
 Hai file là nội dung Code node, không phải workflow để import. Để nhận cả sửa cảnh báo ngân sách/narration, cập nhật nội dung workflow v3 từ file JSON mới nhất; giữ hai webhook path và gán lại credential nếu cần. Tránh bật hai workflow có cùng đường dẫn webhook.
 
 ```powershell
-npm.cmd test
-node scripts/build-workflow-v3.mjs
-node scripts/check-live.mjs --ai
+npm test
+npm run test:api
+npm run build
+node scripts/check-live.mjs
 ```
+
+Để chạy kiểm thử tích hợp Spring Boot và MongoDB, cung cấp `MONGODB_TEST_URI` với URI replica set dùng cho kiểm thử rồi chạy `npm run test:api`. Kiểm thử đăng ký, phiên đăng nhập và lưu tour trên database tạm, đồng thời mô phỏng n8n. Khi biến này trống, Maven chạy các kiểm thử quy tắc và bỏ qua kiểm thử cần MongoDB.
 
 Kiểm thử bao gồm ngân sách theo phòng/đêm, cảnh báo khoản thiếu, tránh cộng trùng, kiểm tra nguồn, đề xuất chỉnh tour, requestPatch, lỗi AI và thực thi code node v3 bằng mock đầu ra model. Không thay thế thử nghiệm với credential thật trên n8n Cloud.
 
-`check-live --ai` gọi AI thật để tạo và đề xuất chỉnh một tour, có thể phát sinh phí API. Script luôn đặt sendEmail=false và không gửi email. Chạy sau khi Publish workflow mới. Khi n8n trả HTML thay JSON, server hiển thị HTTP status từ upstream để phân biệt lỗi cloud với lỗi đầu vào.
-
-Backend Firebase yêu cầu biến môi trường `FIREBASE_ID_TOKEN` chứa ID token còn hạn của người dùng đã đăng nhập khi chạy `node scripts/check-live.mjs --ai`. Không gửi token vào chat hoặc lưu vào repository. Script lưu một tour kiểm tra vào tài khoản, dùng hạn mức AI, chờ job nền và chỉ tạo đề xuất chỉnh sửa, không duyệt tự động. Chạy không có `--ai` chỉ kiểm tra cấu hình/health; không xác minh kết nối cloud. Dùng `npm.cmd run firebase:check` để kiểm tra kết nối Firestore và các truy vấn danh sách/phục hồi; script sẽ báo lỗi nếu thiếu index.
+`node scripts/check-live.mjs` gửi dữ liệu trống tới hai webhook để xác nhận workflow nhận yêu cầu và chạy bước kiểm tra đầu vào. Phép thử này không tạo tour hoặc gửi email. Để kiểm tra cả bước AI, đăng nhập vào ứng dụng, bỏ chọn demo và tạo một tour thử.

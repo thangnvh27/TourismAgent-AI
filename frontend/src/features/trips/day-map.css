@@ -1,0 +1,19 @@
+.trip-map { margin: 0 0 22px; padding: 14px; border: 1px solid #dce7dc; border-radius: 14px; background: #f8fbf7; }
+.trip-map > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; margin-bottom: 10px; }
+.trip-map > header h4 { margin: 0; color: #174c3c; }
+.trip-map > header p, .trip-map-empty { color: #52675c; font-size: 13px; margin: 0; }
+.trip-map-empty { margin-bottom: 16px; }
+.trip-map-viewport { height: clamp(210px, 42vw, 320px); border-radius: 10px; background: #eaf1e8; isolation: isolate; }
+.trip-map-marker { display: grid; place-items: center; border: 2px solid white; border-radius: 50%; color: white; background: #174c3c; font: 600 11px/1 system-ui, sans-serif; white-space: nowrap; box-shadow: 0 1px 5px #16352966; }
+.trip-map-stops { display: flex; gap: 6px 10px; flex-wrap: wrap; padding: 0; margin: 10px 0 0; list-style: none; }
+.trip-map-stops li { display: flex; align-items: center; gap: 5px; max-width: 100%; }
+.trip-map-stops button { padding: 5px 8px; border-radius: 8px; border: 1px solid #dae6dc; color: #174c3c; background: white; text-align: left; }
+.trip-map-stops button span { font-weight: 700; }
+.trip-map-stops a { padding: 4px; color: #174c3c; }
+.trip-venue { display: grid; gap: 5px; margin: 8px 0; font-size: 13px; color: #41564c; }
+.trip-venue strong { color: #174c3c; }
+.trip-venue ul { list-style: none; padding: 0; margin: 0; }
+.trip-venue a { text-decoration: underline; }
+.trip-menu summary { cursor: pointer; font-weight: 600; }
+.trip-menu ul { display: grid; gap: 4px; margin: 6px 0; }
+@media print { .trip-map, .trip-map-empty { display: none; } }

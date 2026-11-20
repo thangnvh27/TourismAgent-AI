@@ -1,9 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { makeDemo, validTrip } from '../frontend/core.js';
-import { balanceTrip, guidePrompt, jsonBytes, compactItinerary, parseGuide, MAX_REQUEST_BYTES, finalizeTrip, normalizeRequest } from '../frontend/tour-engine.js';
-import { createMailer } from '../scripts/email.mjs';
+import { makeDemo, validTrip } from '../frontend/src/features/trips/trip-utils.js';
+import { balanceTrip, guidePrompt, jsonBytes, compactItinerary, parseGuide, MAX_REQUEST_BYTES, finalizeTrip, normalizeRequest } from '../frontend/src/features/trips/tour-engine.js';
 const request = normalizeRequest({ destination: 'Đà Nẵng', days: 3, people: 2, budget: 8000000, transport: 'Ô tô', interests: ['Thiên nhiên'] });
 const wf = JSON.parse(await readFile(new URL('../workflows/AI Tourism v3.json', import.meta.url), 'utf8'));
 const get = prefix => wf.nodes.find(n => n.name.startsWith(prefix));
@@ -43,60 +42,11 @@ test('fixed-cost shortfalls are explained without silently changing rates or res
   assert.equal(balanceTrip(makeDemo({...request, budget: 50000000})).status, 'within_budget');
 });
 
-test('email branch bypasses every AI node and renders the edited itinerary', () => {
-  const trip = makeDemo(request); trip.itinerary.title = 'Bản chỉnh <mới>';
-  trip.itinerary.days[1].activities[0].description = 'Nội dung đã chỉnh, không tạo lại';
-  let data = run('03', run('02', {body: {...trip.request, action: 'email', email: 'test@example.com', sendEmail: true, itinerary: trip.itinerary, revision: 4}}));
-  assert.equal(data.valid, true);
-  assert.equal(run('03', run('02', {body: {action:'email'}})).code, 'INVALID_EMAIL_INPUT');
-  const targets = wf.connections[get('30').name].main;
-  assert.equal(targets[0][0].node, get('14').name); assert.equal(targets[1][0].node, get('06').name);
-  const visited = new Set();
-  const walk = name => { if (visited.has(name)) return; visited.add(name); for (const branch of wf.connections[name]?.main || []) for (const edge of branch) walk(edge.node); };
-  walk(get('14').name);
-  assert.ok(![...visited].some(name => /^(09|10|27)/.test(name)));
-  data = run('17', run('16', run('15', run('14', data))));
-  assert.match(data.html, /Nội dung đã chỉnh, không tạo lại/); assert.match(data.html, /Bản chỉnh &lt;mới&gt;/);
-  data = run('20', {id:'mock-gmail-id'}, {[get('17').name]:data});
-  const result = run('22', data);
-  assert.equal(result.action, 'email'); assert.equal(result.revision, 4); assert.equal(result.emailSent, true);
-  assert.deepEqual(result.itinerary, finalizeTrip(normalizeRequest(trip.request), trip.itinerary).itinerary);
-});
-
-test('concurrent and repeated identical email sends coalesce by recipient and content', async () => {
-  const calls = []; const trip = {...makeDemo(request), demo:false};
-  const mail = createMailer(async body => {
-    calls.push(body);
-    if (!body.itinerary) return {status:400,data:{code:'INVALID_EMAIL_INPUT'}};
-    await new Promise(resolve => setTimeout(resolve, 15));
-    return {status:200,data:{action:'email',emailSent:true,emailStatus:'sent'}};
-  });
-  const payload = {email:'test@example.com',trip};
-  const results = await Promise.all([mail(payload),mail(payload)]);
-  assert.ok(results.every(r => r.data.emailSent)); assert.equal(calls.length,2);
-  await mail({...payload,trip:{...trip,revision:77}}); assert.equal(calls.length,2);
-  const {totalEstimatedCost, ...content} = trip.itinerary;
-  assert.deepEqual(calls[1].itinerary, content); assert.equal(calls[1].action, 'email');
-  await mail({...payload,email:'another@example.com'}); assert.equal(calls.length,4);
-  const changed = structuredClone(trip); changed.itinerary.title = 'Bản khác';
-  await mail({...payload,trip:changed}); assert.equal(calls.length,6);
-});
-
-test('old deployed workflows are probed safely and never receive the full email request', async () => {
-  const calls = [];
-  const mail = createMailer(async body => {calls.push(body);return {status:400,data:{code:'INVALID_INPUT'}};});
-  assert.equal((await mail({email:'test@example.com',trip:{...makeDemo(request),demo:false}})).status,409);
-  assert.deepEqual(calls,[{action:'email'}]);
-  assert.equal((await mail({email:'bad',trip:makeDemo(request)})).status,400);
-});
-
-test('ambiguous sends stay cached and cannot be retried into duplicate delivery', async () => {
-  let sends = 0;
-  const mail = createMailer(async body => {
-    if (!body.itinerary) return {status:400,data:{code:'INVALID_EMAIL_INPUT'}};
-    sends++; throw new Error('network timeout after Gmail acceptance');
-  });
-  const payload={email:'test@example.com',trip:{...makeDemo(request),demo:false}};
-  assert.equal((await mail(payload)).data.emailStatus,'unknown');
-  assert.equal((await mail(payload)).data.emailStatus,'unknown'); assert.equal(sends,1);
+test('v3 rejects legacy email actions before calling the model', () => {
+  const data = run('02', { body: { ...request, action: 'email', email: 'test@example.com', sendEmail: true } });
+  assert.equal(data.request.email, '');
+  const validation = run('03', data);
+  assert.equal(validation.valid, false);
+  assert.equal(validation.code, 'EMAIL_HANDLED_BY_BACKEND');
+  assert.equal(wf.nodes.some(node => node.type.includes('gmail')), false);
 });

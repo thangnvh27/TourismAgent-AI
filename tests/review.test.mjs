@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeRequest, validateRequest, getContext, auditTrip, makeNarration, guidePrompt } from '../frontend/tour-engine.js';
-import { makeDemo, validTrip } from '../frontend/core.js';
+import { normalizeRequest, validateRequest, getContext, auditTrip, makeNarration, guidePrompt } from '../frontend/src/features/trips/tour-engine.js';
+import { makeDemo, validTrip } from '../frontend/src/features/trips/trip-utils.js';
 const request={destination:'Đà Nẵng',days:3,people:2,budget:8000000,transport:'Ô tô',interests:['Thiên nhiên']};
 test('malformed requests and inherited object keys are rejected safely',()=>{
   for(const value of [null,[],42]) assert.ok(validateRequest(normalizeRequest(value)).length);

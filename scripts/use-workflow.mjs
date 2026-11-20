@@ -14,4 +14,4 @@ for (const [key, path] of Object.entries(paths)) {
   updated = updated.replace(pattern, () => key + '=' + url.toString());
 }
 await writeFile(file, updated);
-console.log('Updated webhook paths to ' + version + '. Restart npm.cmd start. Other settings preserved.');
+console.log('Updated webhook paths to ' + version + '. Restart Spring Boot. Other settings preserved.');

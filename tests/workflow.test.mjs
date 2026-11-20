@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { makeDemo, validTrip, demoAnswer, escapeHtml } from '../frontend/core.js';
+import { makeDemo, validTrip, demoAnswer, escapeHtml } from '../frontend/src/features/trips/trip-utils.js';
 const wf = JSON.parse(await readFile(new URL('../workflows/AI Tourism v2.json', import.meta.url), 'utf8'));
 const find = prefix => wf.nodes.find(n => n.name.startsWith(prefix));
 const run = (prefix, json, state = {}) => {
@@ -11,8 +11,8 @@ const run = (prefix, json, state = {}) => {
 const body = { destination: { name: 'Đà Nẵng' }, days: 3, people: 2, budget: 8000000, transport: 'Ô tô', interests: ['Thiên nhiên'], sendEmail: false, startDate: '2026-10-17' };
 const promptBase = () => run('08', run('07', run('06', run('03', run('02', { body })))));
 
-test('29 unique nodes, all connection targets and code syntax valid', () => {
-  assert.equal(wf.nodes.length, 29); assert.equal(new Set(wf.nodes.map(n => n.name)).size, 29);
+test('24 unique nodes, all connection targets and code syntax valid', () => {
+  assert.equal(wf.nodes.length, 24); assert.equal(new Set(wf.nodes.map(n => n.name)).size, 24);
   const names = new Set(wf.nodes.map(n => n.name));
   for (const [name, outputs] of Object.entries(wf.connections)) {
     assert.ok(names.has(name));
@@ -26,8 +26,8 @@ test('all main nodes reachable from webhooks; no disconnected filler', () => {
   walk(find('01').name); walk(find('24').name);
   for (const n of wf.nodes.filter(n => !n.type.endsWith('.lmChatOpenAi'))) assert.ok(reached.has(n.name), n.name);
 });
-test('input rejects invalid budget, day count, date and email consent', () => {
-  for (const patch of [{ days: 0 }, { people: 21 }, { budget: 'NaN' }, { sendEmail: true, email: 'bad' }, { startDate: '2026-02-30' }, { days: 1.5 }]) assert.equal(run('03', run('02', { body: { ...body, ...patch } })).valid, false);
+test('input rejects invalid budget, day count, and date', () => {
+  for (const patch of [{ days: 0 }, { people: 21 }, { budget: 'NaN' }, { startDate: '2026-02-30' }, { days: 1.5 }]) assert.equal(run('03', run('02', { body: { ...body, ...patch } })).valid, false);
   assert.equal(run('03', run('02', { body })).valid, true);
   assert.equal(run('03', run('02', { body: { ...body, email: 'unused' } })).valid, true);
 });
@@ -51,17 +51,14 @@ test('cost recomputation, over-budget warning, packing and narration survive suc
   const audit = run('14', parsed); assert.equal(audit.budgetAudit.overBudget, true); assert.ok(audit.itinerary.totalEstimatedCost > 9000000);
   const pack = run('15', audit); assert.ok(pack.packing.includes('Đồ bơi'));
   const narrated = run('16', pack); assert.match(narrated.narration, /An/);
-  const email = run('17', narrated); const skipped = run('21', email), response = run('22', skipped);
+  const response = run('22', narrated);
   assert.equal(response.emailSent, false); assert.ok(validTrip(response)); assert.equal(response.request.email, undefined);
 });
-test('HTML email escapes generated content and handles Gmail failure honestly', () => {
-  const t = makeDemo(body); t.itinerary.title = '<img src=x onerror=alert(1)>';
-  const base = { ...t, request: { ...body, destination: body.destination.name }, warnings: [] };
-  const html = run('17', base); assert.ok(!html.html.includes('<img')); assert.match(html.html, /&lt;img/);
-  const state = { [find('17').name]: html };
-  assert.equal(run('20', { error: 'OAuth expired' }, state).emailSent, false);
-  assert.equal(run('20', { id: 'gmail-message-id' }, state).emailSent, true);
-  assert.equal(run('20', { threadId: 'not-delivered' }, state).emailSent, false);
+test('v2 forwards no email data and rejects old email requests', () => {
+  assert.equal(wf.nodes.some(node => node.type.includes('gmail')), false);
+  const normalized = run('02', { body: { ...body, action: 'email', email: 'private@example.com', sendEmail: true } });
+  assert.equal(normalized.request.email, undefined);
+  assert.equal(run('03', normalized).code, 'EMAIL_HANDLED_BY_BACKEND');
 });
 test('guide validation and parser cover invalid input and model errors', () => {
   assert.equal(run('25', { body: { question: 'hello' } }).valid, false);
