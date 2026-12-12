@@ -1,0 +1,70 @@
+name: TourismAgent CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 20
+
+    env:
+      MONGODB_TEST_URI: "mongodb://127.0.0.1:27017/vietjourney?replicaSet=rs0&directConnection=true"
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run JavaScript tests
+        run: npm test
+
+      - name: Check tourism destinations
+        run: npm run destinations:check
+
+      - name: Start MongoDB
+        run: docker compose up -d --wait mongodb
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Test and build backend
+        run: mvn -B -f backend/pom.xml clean package
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tourism-app
+          path: backend/target/vietjourney-3.0.0.jar
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Stop MongoDB
+        if: always()
+        run: docker compose down
