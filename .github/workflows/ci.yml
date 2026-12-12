@@ -1,4 +1,4 @@
-name: TourismAgent CI
+name: TourismAgent CI/CD
 
 on:
   push:
@@ -12,8 +12,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tourism-ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+
+  # ==========================================
+  # CI - CONTINUOUS INTEGRATION
+  # ==========================================
+
   test-and-build:
+    name: Test and Build
+
     runs-on: ubuntu-latest
 
     timeout-minutes: 20
@@ -22,6 +33,7 @@ jobs:
       MONGODB_TEST_URI: "mongodb://127.0.0.1:27017/vietjourney?replicaSet=rs0&directConnection=true"
 
     steps:
+
       - name: Checkout source code
         uses: actions/checkout@v5
 
@@ -68,3 +80,72 @@ jobs:
       - name: Stop MongoDB
         if: always()
         run: docker compose down
+
+
+  # ==========================================
+  # CD - CONTINUOUS DEPLOYMENT
+  # ==========================================
+
+  deploy:
+    name: Deploy to VPS
+
+    needs: test-and-build
+
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Download application artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tourism-app
+          path: release
+
+      - name: Configure SSH
+        env:
+          VPS_SSH_KEY_BASE64: ${{ secrets.VPS_SSH_KEY_BASE64 }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s' "$VPS_SSH_KEY_BASE64" | base64 --decode > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null
+
+      - name: Upload JAR to VPS
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+
+        run: |
+          scp -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            release/vietjourney-3.0.0.jar \
+            "$VPS_USER@$VPS_HOST:/opt/vietjourney/app.next.jar"
+
+      - name: Deploy application
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            "$VPS_USER@$VPS_HOST" \
+            /usr/local/bin/deploy-vietjourney
